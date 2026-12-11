@@ -1,0 +1,19 @@
+{
+  "_huong_dan": "Lịch Chủ nhật (Excel tuần thường không có đủ). Mỗi Chủ nhật thêm 1 khối theo ngày YYYY-MM-DD. Có khối cho ngày nào thì lịch CN ngày đó lấy ở đây, bỏ lịch CN trong Excel. 'gio' để trống = 7h–11h30. 'khoa' ghi đúng tên chuyên khoa trên trang; 1 bác sĩ nhiều khoa thì ghi nhiều tên. 'ghi_chu' hiện cạnh số phòng.",
+  "2026-12-13": [
+    {"phong": "203", "bs": "BS Thọ", "khoa": ["Da liễu"]},
+    {"phong": "204", "bs": "BS Hải", "gio": "7h–11h", "khoa": ["Ngoại tiêu hóa – Gan mật tụy", "Ngoại tổng quát", "Ung bướu"], "ghi_chu": "Ngoại tiêu hóa, Ngoại tổng quát, Ung bướu"},
+    {"phong": "205", "bs": "BS Sĩ", "khoa": ["Nội thần kinh"]},
+    {"phong": "206", "bs": "BS Hùng", "khoa": ["Ngoại thần kinh – Cột sống"]},
+    {"phong": "207", "bs": "BS Nam", "khoa": ["Cơ xương khớp"]},
+    {"phong": "208", "bs": "BS Thái", "gio": "7h–8h", "khoa": ["Nhi"], "ghi_chu": "Khám Nhi – Tư vấn tiêm chủng"},
+    {"phong": "208", "bs": "BS Phương", "gio": "8h–12h", "khoa": ["Nhi"], "ghi_chu": "Khám Nhi – Tư vấn tiêm chủng"},
+    {"phong": "209", "bs": "BS Lan Anh", "khoa": ["Nội tiết"]},
+    {"phong": "210", "bs": "BS Đi", "khoa": ["Nội tiêu hóa – Viêm gan"]},
+    {"phong": "211", "bs": "BS Vân", "khoa": ["Nội tổng quát", "Hô hấp"], "ghi_chu": "Nội tổng quát, Nội nhiễm, Hô hấp"},
+    {"phong": "212", "bs": "BS Phương Anh", "khoa": ["Nội tim mạch"]},
+    {"phong": "213", "bs": "BS Hoàng", "khoa": ["Nội tim mạch"]},
+    {"phong": "214", "bs": "BS Trọng", "khoa": ["Thận – Tiết niệu"]},
+    {"phong": "228", "bs": "BS Nhân", "khoa": ["Nội tiết"]}
+  ]
+}

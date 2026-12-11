@@ -1,0 +1,9 @@
+# Netlify: không cần build, phát thẳng thư mục gốc (index.html đã dựng sẵn bằng cong-cu/build.py)
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"

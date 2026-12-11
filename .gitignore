@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+# ghi chú nội bộ, không đưa lên repo công khai
+CAN-XAC-NHAN.md
+# file Excel lịch gốc
+*.xlsx
