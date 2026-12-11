@@ -180,6 +180,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <style>
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:8px;height:52px;padding:0 18px 0 14px;border:0;border-radius:26px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer;box-shadow:0 6px 20px #0003}
 .fab svg{width:24px;height:24px}
+/* Netlify bản miễn phí chèn nhãn "Powered by Netlify" ở góc phải dưới: đẩy nút trợ lý lên trên nhãn */
+.nl .fab{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 62px)}
 .bot{position:fixed;right:16px;bottom:80px;z-index:21;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 110px));background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px #0004;display:flex;flex-direction:column;overflow:hidden}
 .bot[hidden]{display:none}
 .bh{background:var(--blue);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
@@ -218,6 +220,7 @@ const D=JSON.parse(document.getElementById('data').textContent);
 const AD=l=>(D.addr||{})[l]||'';
 /* Nhóm "Chưa xếp được" (Khám sớm, Phòng B1) tạm ẩn với khách. Muốn hiện lại: đổi SHOW_UNK=true rồi chạy build.py */
 const SHOW_UNK=false;
+if(/\.netlify\.app$/.test(location.hostname))document.documentElement.classList.add('nl');
 const E=D.entries.filter(e=>SHOW_UNK||e.spec!=='Chưa xếp được');
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
