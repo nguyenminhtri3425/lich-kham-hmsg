@@ -1,9 +1,9 @@
 ---
-name: lich-kham-bac-si
+name: lich-kham-hmsg
 description: Dựng và cập nhật trang tĩnh tra cứu lịch khám bác sĩ theo tuần (một file index.html) từ file Excel lịch trực, kèm lịch Chủ nhật bổ sung, trợ lý gợi ý chuyên khoa, nút Cấp cứu ngoài giờ, trang trí theo mùa, rồi đưa lên GitHub + Netlify. Dùng khi cần cập nhật lịch tuần mới, thêm hoặc đổi quy tắc hiển thị, hoặc làm một trang lịch tương tự cho đơn vị khác.
 ---
 
-# Trang tra cứu lịch khám bác sĩ: bảng tổng quan
+# lich-kham-hmsg · Trang tra cứu lịch khám bác sĩ: bảng tổng quan
 
 ## 1. Dự án gồm những gì
 
