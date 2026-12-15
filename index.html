@@ -577,8 +577,11 @@ b.addEventListener('click',ev=>{ev.stopPropagation();armed=false;
 
 /* tự bật ở lần chạm đầu tiên */
 let armed=AUTO;try{if(localStorage.getItem(LS)==='off')armed=false}catch(_){}
-const first=()=>{if(!armed)return;armed=false;start()};
-for(const ev of['pointerdown','keydown','touchstart'])document.addEventListener(ev,first,{once:true,capture:true});
+const EVS=['pointerdown','keydown','touchstart'];
+const first=()=>{if(!armed||window.INTRO_OPEN)return;armed=false;for(const ev of EVS)document.removeEventListener(ev,first,true);start()};
+for(const ev of EVS)document.addEventListener(ev,first,{capture:true});
+window.__nhacFirst=first; /* popup video giới thiệu gọi khi đóng */
+let held=false;window.__nhacHold=h=>{if(h){held=on;if(on)stop()}else{if(held)start();held=false}}; /* tạm dừng nhạc khi xem lại video */
 }
 </script>
 
@@ -719,5 +722,76 @@ if(season){
 }
 </script>
 
+
+<!-- ===== VIDEO GIỚI THIỆU (popup trước khi vào trang) =====
+     File video-gioi-thieu.mp4 (+ ảnh video-gioi-thieu.jpg) đặt cạnh index.html.
+     Hiện ở lần ghé đầu tiên; đóng / bỏ qua / xem hết là vào trang bình thường.
+     Xem lại: nút "Video giới thiệu" ở chân trang, hoặc thêm ?gioithieu=1 vào link (?gioithieu=0 để tắt hẳn).
+     Thiếu file video thì popup tự không hiện. -->
+<style>
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(6,30,40,.82);backdrop-filter:blur(3px);animation:inFade .25s ease}
+.intro[hidden]{display:none}
+.intro-box{position:relative;width:min(960px,100%);background:#0b2a36;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px #0008}
+.intro video{display:block;width:100%;max-height:calc(100dvh - 140px);background:#000;aspect-ratio:16/9;object-fit:contain}
+.intro-bar{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#e6f6f8;flex-wrap:wrap}
+.intro-bar b{flex:1 1 200px;font-size:var(--f0,16px);font-weight:600}
+.intro-bar button{font:inherit;font-size:15px;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px}
+.intro-snd{background:#ffffff1f;color:#fff}
+.intro-go{background:#9fe3e8;color:#06404d;font-weight:700}
+.intro-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:#0009;color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:2}
+.intro button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.intro-again{font:inherit;color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0}
+@keyframes inFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.intro{animation:none}}
+.intro-bar button{white-space:nowrap}
+@media(max-width:600px){.intro{padding:8px}.intro-bar b{flex-basis:100%;font-size:14px}.intro-bar button{flex:1 1 0}}
+</style>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Video giới thiệu" hidden>
+  <div class="intro-box">
+    <button class="intro-x" id="introX" type="button" aria-label="Đóng video">×</button>
+    <video id="introV" playsinline muted preload="metadata" poster="video-gioi-thieu.jpg"><source src="video-gioi-thieu.mp4" type="video/mp4"></video>
+    <div class="intro-bar"><b>Xem nhanh cách tra lịch khám</b>
+      <button class="intro-snd" id="introS" type="button" aria-pressed="false">🔇 Bật tiếng</button>
+      <button class="intro-go" id="introGo" type="button">Vào tra lịch ngay →</button></div>
+  </div>
+</div>
+<script>
+{
+const box=document.getElementById('intro'),v=document.getElementById('introV'),snd=document.getElementById('introS');
+const KEY='video-gioi-thieu-da-xem',qp=new URLSearchParams(location.search).get('gioithieu');
+let seen=false;try{seen=localStorage.getItem(KEY)==='1'}catch(_){}
+let lastFocus=null;
+function open(withSound){
+  lastFocus=document.activeElement;window.INTRO_OPEN=true;if(window.__nhacHold)window.__nhacHold(true);box.hidden=false;document.body.style.overflow='hidden';
+  v.currentTime=0;v.muted=!withSound;sync();
+  const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;sync();v.play().catch(()=>{})});
+  document.getElementById('introGo').focus();
+}
+function close(){
+  if(box.hidden)return;v.pause();box.hidden=true;document.body.style.overflow='';window.INTRO_OPEN=false;
+  try{localStorage.setItem(KEY,'1')}catch(_){}
+  if(window.__nhacHold)window.__nhacHold(false);
+  if(window.__nhacFirst)window.__nhacFirst();  /* bắt đầu nhạc nền như bình thường */
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+function sync(){snd.textContent=v.muted?'🔇 Bật tiếng':'🔊 Tắt tiếng';snd.setAttribute('aria-pressed',String(!v.muted))}
+snd.addEventListener('click',()=>{v.muted=!v.muted;if(v.paused)v.play().catch(()=>{});sync()});
+document.getElementById('introGo').addEventListener('click',close);
+document.getElementById('introX').addEventListener('click',close);
+box.addEventListener('click',e=>{if(e.target===box)close()});
+document.addEventListener('keydown',e=>{if(!box.hidden&&e.key==='Escape')close()});
+v.addEventListener('ended',close);
+v.addEventListener('error',()=>{if(!box.hidden)close()},true);
+/* nút xem lại ở chân trang */
+const ft=document.querySelector('footer .wrap');
+if(ft){const a=document.createElement('p');a.innerHTML='<button type="button" class="intro-again">▶ Xem video giới thiệu</button>';ft.appendChild(a);a.firstChild.addEventListener('click',()=>open(true))}
+/* chỉ hiện khi có file video */
+fetch('video-gioi-thieu.mp4',{method:'HEAD'}).then(r=>r.ok).catch(()=>true).then(ok=>{
+  if(!ok){if(ft)ft.lastChild.remove();return}
+  if(qp==='0')return;
+  if(qp==='1'||!seen)open(false);
+});
+}
+</script>
 </body>
 </html>
