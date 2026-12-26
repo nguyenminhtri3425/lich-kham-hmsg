@@ -64,3 +64,9 @@ Excel tuần thường không có đủ lịch Chủ nhật, nên lịch CN đ�
 - Có khối cho ngày nào thì trang lấy lịch CN ngày đó từ file này, bỏ lịch CN trong Excel.
 - Chủ nhật chỉ khám buổi sáng ở Khu vực khám. Lầu 12, Tầng M, Gold nghỉ.
 - Hoặc chụp ảnh tờ lịch CN gửi mình nhập.
+
+## Ẩn tên bác sĩ
+Repo để công khai nên tên bác sĩ được ẩn thành "BS Xxxx 01, 02…".
+- `cong-cu/parse.py` có `AN_TEN = True`: mỗi lần tạo lịch từ Excel sẽ tự ẩn tên.
+- `cong-cu/chu-nhat.json`: cột `bs` ghi "BS Xxxx", không ghi tên thật.
+- Muốn hiện lại tên thật: đổi `AN_TEN = False` rồi chạy lại parse/build (chỉ nên làm khi repo để Private).

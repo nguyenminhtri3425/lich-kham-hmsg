@@ -73,7 +73,7 @@ def clean(s):
 
 
 def nice_name(s):
-    """'BS LAN ANH' / 'Bs. Lan anh' -> 'BS Lan Anh'"""
+    """'BS NGUYEN VAN A' / 'Bs. nguyen van a' -> 'BS Nguyen Van A'"""
     s = clean(s)
     s = re.sub(r'^(BS|Bs|bs)\.?\s*', '', s)
     m = re.match(r'^(PGS|TS|ThS)\.?\s*', s)
@@ -362,6 +362,13 @@ for e in entries:
     for key, newloc in ROOM_LOC:
         if key in e['room']:
             e['loc'] = newloc
+# Ẩn tên bác sĩ trước khi ghi (repo GitHub để công khai). Muốn hiện tên thật: AN_TEN = False
+AN_TEN = True
+if AN_TEN:
+    import sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    from an_ten import an_ten
+    entries = an_ten(entries)
 json.dump({'week': [week_dates[0], week_dates[-1]], 'locations': [l for l in list(LOC.values()) + [x[1] for x in ROOM_LOC] if l not in HIDE_LOCS], 'addr': {k: v for k, v in ADDR.items() if k not in HIDE_LOCS},
            'entries': entries}, open(OUT, 'w'), ensure_ascii=False, separators=(',',':'))
 print(len(entries), week_dates[0], week_dates[-1])
